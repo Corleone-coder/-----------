@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>我的借阅</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('mine')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>我的借阅记录</h2>
+        <table>
+            <thead><tr><th>馆藏编号</th><th>书名</th><th>借出日期</th><th>应还日期</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody><tr th:each="r : ${records}">
+                <td th:text="${r.copy.copyNo}"></td>
+                <td th:text="${r.copy.book.title}"></td>
+                <td th:text="${#temporals.format(r.borrowedAt,'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${#temporals.format(r.dueAt,'yyyy-MM-dd')}"></td>
+                <td><span class="tag" th:classappend="${r.returnedAt != null}?'returned':'borrowing'"
+                          th:text="${r.returnedAt != null}?'已归还':'借阅中'"></span></td>
+                <td>
+                    <form class="btn-form" th:if="${r.returnedAt == null}" th:action="@{/renew}" method="post">
+                        <input type="hidden" name="recordId" th:value="${r.id}">
+                        <button type="submit" class="btn sm ghost">续借</button>
+                    </form>
+                </td>
+            </tr></tbody>
+        </table>
+        <div class="pagination" th:if="${records.totalPages > 1}">
+            <a th:if="${records.hasPrevious}" th:href="@{/borrow/mine(page=${records.number-1})}">上一页</a>
+            <span>第 <span th:text="${records.number+1}"></span> / <span th:text="${records.totalPages}"></span> 页</span>
+            <a th:if="${records.hasNext}" th:href="@{/borrow/mine(page=${records.number+1})}">下一页</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

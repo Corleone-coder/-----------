@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>账号管理</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>新增账号</h2>
+        <form class="inline" th:action="@{/admin/users/save}" method="post">
+            <div><label>账号</label><input name="username" required></div>
+            <div><label>密码</label><input name="password" type="password" required></div>
+            <div><label>角色</label><select name="role">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+            </select></div>
+            <button type="submit" class="btn">新增</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>账号列表</h2>
+        <table><thead><tr><th>账号</th><th>角色</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody><tr th:each="u : ${users}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.role}"></td>
+            <td><span class="tag" th:classappend="${u.enabled}?'active':'disabled'"
+                      th:text="${u.enabled}?'启用':'停用'"></span></td>
+            <td><form class="btn-form" th:action="@{/admin/users/{id}/enabled(id=${u.id})}" method="post">
+                <input type="hidden" name="enabled" th:value="${!u.enabled}">
+                <button type="submit" class="btn sm"
+                        th:text="${u.enabled}?'停用':'启用'"></button>
+            </form></td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

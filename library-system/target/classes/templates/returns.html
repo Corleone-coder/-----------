@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>归还办理</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('returns')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>按馆藏编号归还</h2>
+        <form class="inline" th:action="@{/returns/by-copy}" method="post">
+            <div><label>馆藏编号</label><input name="copyNo" required></div>
+            <button type="submit" class="btn">办理归还</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>未归还记录</h2>
+        <table><thead><tr><th>ID</th><th>读者</th><th>馆藏编号</th><th>应还日期</th><th>操作</th></tr></thead>
+        <tbody><tr th:each="r : ${records}" th:if="${r.returnedAt == null}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.reader.name}"></td>
+            <td th:text="${r.copy.copyNo}"></td>
+            <td th:text="${#temporals.format(r.dueAt,'yyyy-MM-dd')}"></td>
+            <td><form class="btn-form" th:action="@{/returns/{id}(id=${r.id})}" method="post">
+                <button type="submit" class="btn sm">归还</button></form></td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

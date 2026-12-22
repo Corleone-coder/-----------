@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>图书检索</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('books')}"></header>
+<div class="container">
+    <div class="card">
+        <h2>图书检索</h2>
+        <form class="inline" method="get" th:action="@{/books}">
+            <div><label>书名</label><input name="title" th:value="${title}" placeholder="关键词"></div>
+            <div><label>作者</label><input name="author" th:value="${author}" placeholder="关键词"></div>
+            <div><label>ISBN</label><input name="isbn" th:value="${isbn}"></div>
+            <div><label>分类</label><select name="categoryId">
+                <option value="">全部</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.categoryName}"
+                        th:selected="${categoryId != null and categoryId == c.id}"></option>
+            </select></div>
+            <button type="submit" class="btn">查询</button>
+        </form>
+    </div>
+    <div class="card">
+        <table>
+            <thead><tr><th>书名</th><th>作者</th><th>ISBN</th><th>分类</th><th>操作</th></tr></thead>
+            <tbody>
+            <tr th:each="b : ${books}">
+                <td><a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.title}"></a>
+                    <span class="tag disabled" th:if="${!b.active}" style="margin-left:6px">已停用</span></td>
+                <td th:text="${b.author}"></td>
+                <td th:text="${b.isbn}"></td>
+                <td th:text="${b.category != null} ? ${b.category.categoryName} : '-'"></td>
+                <td><a class="btn sm ghost" th:href="@{/books/{id}(id=${b.id})}">详情</a></td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="pagination" th:if="${books.totalPages > 1}">
+            <a th:if="${books.hasPrevious}" th:href="@{/books(page=${books.number-1},title=${title},author=${author},isbn=${isbn},categoryId=${categoryId})}">上一页</a>
+            <span>第 <span th:text="${books.number+1}"></span> / <span th:text="${books.totalPages}"></span> 页</span>
+            <a th:if="${books.hasNext}" th:href="@{/books(page=${books.number+1},title=${title},author=${author},isbn=${isbn},categoryId=${categoryId})}">下一页</a>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>预约管理</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('reservations')}"></header>
+<div class="container">
+    <div class="card">
+        <h2>预约队列（管理员）</h2>
+        <table><thead><tr><th>读者</th><th>书名</th><th>预约时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody><tr th:each="r : ${reservations}">
+            <td th:text="${r.reader.name}"></td>
+            <td th:text="${r.book.title}"></td>
+            <td th:text="${#temporals.format(r.reservedAt,'yyyy-MM-dd HH:mm')}"></td>
+            <td><span class="tag" th:classappend="${r.status.name().toLowerCase()}" th:text="${r.status}"></span></td>
+            <td><form class="btn-form" th:if="${r.status.name() == 'READY'}"
+                      th:action="@{/reservations/{id}/pickup(id=${r.id})}" method="post">
+                <button type="submit" class="btn sm">确认取书</button>
+            </form></td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

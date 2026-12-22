@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>业务统计</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('stats')}"></header>
+<div class="container">
+    <div class="card">
+        <h2>业务统计</h2>
+        <div class="grid">
+            <div class="stat"><div class="num" th:text="${bookCount}"></div><div class="label">图书书目</div></div>
+            <div class="stat"><div class="num" th:text="${copyCount}"></div><div class="label">馆藏副本</div></div>
+            <div class="stat"><div class="num" th:text="${availableCount}"></div><div class="label">在馆可借</div></div>
+            <div class="stat"><div class="num" th:text="${borrowedCount}"></div><div class="label">借出中</div></div>
+            <div class="stat"><div class="num" th:text="${readerCount}"></div><div class="label">读者数量</div></div>
+            <div class="stat"><div class="num" th:text="${monthBorrows}"></div><div class="label">本月借阅</div></div>
+        </div>
+    </div>
+    <div class="card">
+        <h3>借阅排行</h3>
+        <table><thead><tr><th>排名</th><th>书名</th><th>借阅次数</th></tr></thead>
+        <tbody><tr th:each="row,iter : ${topBooks}">
+            <td th:text="${iter.count}"></td><td th:text="${row[0]}"></td><td th:text="${row[1]}"></td>
+        </tr></tbody></table>
+    </div>
+    <div class="card">
+        <h3>逾期记录</h3>
+        <table><thead><tr><th>读者</th><th>馆藏编号</th><th>应还日期</th></tr></thead>
+        <tbody><tr th:each="r : ${overdueRecords}">
+            <td th:text="${r.reader.name}"></td>
+            <td th:text="${r.copy.copyNo}"></td>
+            <td th:text="${#temporals.format(r.dueAt,'yyyy-MM-dd')}"></td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>片段</title></head>
+<body>
+
+<header th:fragment="header(active)">
+    <nav class="navbar">
+        <a class="brand" href="/home">📚 高校图书馆借阅管理系统</a>
+        <div class="nav-links">
+            <a href="/home" th:classappend="${active=='home'}?'on':''">首页</a>
+            <a href="/books" th:classappend="${active=='books'}?'on':''">图书检索</a>
+            <a href="/borrow" th:classappend="${active=='borrow'}?'on':''">借阅</a>
+            <a href="/borrow/mine" th:classappend="${active=='mine'}?'on':''">我的借阅</a>
+            <a href="/reservations" th:classappend="${active=='reservations'}?'on':''">我的预约</a>
+            <a href="/readers/me">个人档案</a>
+            <a href="/catalog/books" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')"
+               th:classappend="${active=='catalog'}?'on':''">图书管理</a>
+            <a href="/readers" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')"
+               th:classappend="${active=='readers'}?'on':''">读者管理</a>
+            <a href="/returns" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')"
+               th:classappend="${active=='returns'}?'on':''">归还办理</a>
+            <a href="/stats" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')"
+               th:classappend="${active=='stats'}?'on':''">统计</a>
+            <a href="/admin/users" sec:authorize="hasRole('ADMIN')">账号管理</a>
+        </div>
+        <div class="nav-user">
+            <span sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="link-btn">退出</button>
+            </form>
+        </div>
+    </nav>
+</header>
+
+<div th:fragment="flash">
+    <div class="alert ok" th:if="${param.success}">操作成功。</div>
+    <div class="alert ok" th:if="${param.saved}">保存成功。</div>
+    <div class="alert ok" th:if="${param.renewed}">续借成功。</div>
+    <div class="alert err" th:if="${param.error}">操作失败，请检查输入或业务规则。</div>
+</div>
+
+<footer th:fragment="footer">
+    <div class="footer">高校图书馆借阅管理系统 · 软件工程课程设计</div>
+</footer>
+
+</body>
+</html>

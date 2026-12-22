@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>读者表单</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('readers')}"></header>
+<div class="container">
+    <div class="card">
+        <h2 th:text="${reader == null} ? '新增读者' : '编辑读者'">读者表单</h2>
+        <form th:action="@{/readers/save}" method="post" style="max-width:560px">
+            <input type="hidden" name="id" th:value="${reader != null} ? ${reader.id} : null">
+            <div class="form-row" th:if="${reader == null}"><label>读者编号 *</label>
+                <input name="readerNo" required style="width:100%" placeholder="如 R002"></div>
+            <div class="form-row"><label>姓名 *</label>
+                <input name="name" required style="width:100%" th:value="${reader != null} ? ${reader.name} : ''"></div>
+            <div class="form-row"><label>电话</label>
+                <input name="phone" style="width:100%" th:value="${reader != null} ? ${reader.phone} : ''"></div>
+            <div class="form-row"><label>邮箱</label>
+                <input name="email" style="width:100%" th:value="${reader != null} ? ${reader.email} : ''"></div>
+            <div class="form-row" th:if="${reader != null}"><label>状态</label>
+                <select name="status">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                            th:selected="${reader.status == s}"></option>
+                </select></div>
+            <button type="submit" class="btn">保存</button>
+            <a class="btn ghost" th:href="@{/readers}">返回</a>
+        </form>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

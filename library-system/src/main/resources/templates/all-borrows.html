@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>借阅记录</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('borrow')}"></header>
+<div class="container">
+    <div class="card">
+        <h2>全部借阅记录</h2>
+        <table><thead><tr><th>读者</th><th>馆藏编号</th><th>书名</th><th>借出</th><th>应还</th><th>归还</th></tr></thead>
+        <tbody><tr th:each="r : ${records}">
+            <td th:text="${r.reader.name}"></td>
+            <td th:text="${r.copy.copyNo}"></td>
+            <td th:text="${r.copy.book.title}"></td>
+            <td th:text="${#temporals.format(r.borrowedAt,'yyyy-MM-dd')}"></td>
+            <td th:text="${#temporals.format(r.dueAt,'yyyy-MM-dd')}"></td>
+            <td th:text="${r.returnedAt != null} ? ${#temporals.format(r.returnedAt,'yyyy-MM-dd')} : '未归还'"></td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

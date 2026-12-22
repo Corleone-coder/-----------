@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>提示</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div class="container" style="max-width:640px;margin-top:80px">
+    <div class="card">
+        <h2 th:text="${errorTitle} ?: '提示'">提示</h2>
+        <div class="alert err" th:text="${errorMessage}"></div>
+        <a class="btn ghost" href="javascript:history.back()">返回上一步</a>
+        <a class="btn ghost" th:href="@{/home}">回到首页</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>个人档案</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('readers')}"></header>
+<div class="container">
+    <div class="card">
+        <h2>个人档案</h2>
+        <p>读者编号：<b th:text="${reader.readerNo}"></b></p>
+        <p>姓名：<span th:text="${reader.name}"></span></p>
+        <p>电话：<span th:text="${reader.phone}"></span></p>
+        <p>邮箱：<span th:text="${reader.email}"></span></p>
+        <p>状态：<span class="tag" th:classappend="${reader.status.name().toLowerCase()}" th:text="${reader.status}"></span></p>
+        <p><a class="btn ghost" href="/borrow/mine">查看我的借阅</a>
+           <a class="btn ghost" href="/reservations">查看我的预约</a></p>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

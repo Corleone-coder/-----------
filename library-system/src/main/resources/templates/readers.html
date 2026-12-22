@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>读者管理</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('readers')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>读者列表</h2>
+        <form class="inline" method="get" th:action="@{/readers}">
+            <div><label>姓名关键词</label><input name="keyword" th:value="${keyword}"></div>
+            <button type="submit" class="btn ghost">查询</button>
+            <a class="btn" th:href="@{/readers/new}">新增读者</a>
+        </form>
+        <table style="margin-top:16px">
+            <thead><tr><th>读者编号</th><th>姓名</th><th>电话</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody><tr th:each="r : ${readers}">
+                <td th:text="${r.readerNo}"></td>
+                <td th:text="${r.name}"></td>
+                <td th:text="${r.phone}"></td>
+                <td><span class="tag" th:classappend="${r.status.name().toLowerCase()}" th:text="${r.status}"></span></td>
+                <td class="actions">
+                    <a class="btn sm ghost" th:href="@{/readers/{id}/edit(id=${r.id})}">编辑</a>
+                    <form class="btn-form" th:action="@{/readers/{id}/status(id=${r.id})}" method="post">
+                        <input type="hidden" name="status" th:value="${r.status.name() == 'ACTIVE'} ? 'SUSPENDED' : 'ACTIVE'">
+                        <button type="submit" class="btn sm"
+                                th:text="${r.status.name() == 'ACTIVE'} ? '停用' : '启用'"></button>
+                    </form>
+                </td>
+            </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

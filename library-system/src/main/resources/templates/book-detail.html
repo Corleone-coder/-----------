@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>图书详情</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('books')}"></header>
+<div class="container">
+    <div class="card">
+        <h2 th:text="${book.title}">书名</h2>
+        <p>作者：<span th:text="${book.author}"></span> ｜ 出版社：<span th:text="${book.publisher}"></span>
+           ｜ ISBN：<span th:text="${book.isbn}"></span></p>
+        <p class="muted" th:text="${book.description}"></p>
+        <p>在馆可借副本：<b th:text="${availableCount}"></b> 本</p>
+    </div>
+    <div class="card">
+        <h3>馆藏副本</h3>
+        <table><thead><tr><th>馆藏编号</th><th>状态</th><th>位置</th><th>操作</th></tr></thead>
+        <tbody><tr th:each="c : ${copies}">
+            <td th:text="${c.copyNo}"></td>
+            <td><span class="tag" th:classappend="${c.status.name().toLowerCase()}" th:text="${c.status}"></span></td>
+            <td th:text="${c.location}"></td>
+            <td><a class="btn sm" th:if="${c.status.name() == 'AVAILABLE'}"
+                   th:href="@{/borrow(copyNo=${c.copyNo})}">借阅</a></td>
+        </tr></tbody></table>
+    </div>
+    <div class="card" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')">
+        <h3>新增馆藏副本</h3>
+        <form class="inline" th:action="@{/catalog/copies/save}" method="post">
+            <input type="hidden" name="bookId" th:value="${book.id}">
+            <div><label>馆藏编号</label><input name="copyNo" required></div>
+            <div><label>位置</label><input name="location"></div>
+            <button type="submit" class="btn">添加副本</button>
+        </form>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

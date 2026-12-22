@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>图书管理</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('catalog')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>新增分类</h2>
+        <form class="inline" th:action="@{/catalog/categories/save}" method="post">
+            <div><label>分类名称</label><input name="categoryName" required></div>
+            <div><label>说明</label><input name="description"></div>
+            <button type="submit" class="btn ghost">新增分类</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>图书列表</h2>
+        <p><a class="btn" th:href="@{/catalog/books/new}">新增图书</a></p>
+        <table><thead><tr><th>书名</th><th>作者</th><th>分类</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody><tr th:each="b : ${books}">
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.author}"></td>
+            <td th:text="${b.category != null} ? ${b.category.categoryName} : '-'"></td>
+            <td><span class="tag" th:classappend="${b.active}?'active':'disabled'"
+                      th:text="${b.active}?'启用':'停用'"></span></td>
+            <td class="actions">
+                <a class="btn sm ghost" th:href="@{/catalog/books/{id}/edit(id=${b.id})}">编辑</a>
+                <a class="btn sm ghost" th:href="@{/books/{id}(id=${b.id})}">副本</a>
+                <form class="btn-form" th:action="@{/catalog/books/{id}/active(id=${b.id})}" method="post">
+                    <input type="hidden" name="active" th:value="${!b.active}">
+                    <button type="submit" class="btn sm" th:text="${b.active}?'停用':'启用'"></button>
+                </form>
+            </td>
+        </tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

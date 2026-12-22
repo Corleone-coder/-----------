@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>图书表单</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('catalog')}"></header>
+<div class="container">
+    <div class="card">
+        <h2 th:text="${book == null} ? '新增图书' : '编辑图书'">图书表单</h2>
+        <form th:action="@{/catalog/books/save}" method="post" style="max-width:640px">
+            <input type="hidden" name="id" th:value="${book != null} ? ${book.id} : null">
+            <div class="form-row"><label>书名 *</label>
+                <input name="title" required style="width:100%" th:value="${book != null} ? ${book.title} : ''"></div>
+            <div class="form-row"><label>作者</label>
+                <input name="author" style="width:100%" th:value="${book != null} ? ${book.author} : ''"></div>
+            <div class="form-row"><label>ISBN</label>
+                <input name="isbn" style="width:100%" th:value="${book != null} ? ${book.isbn} : ''"></div>
+            <div class="form-row"><label>出版社</label>
+                <input name="publisher" style="width:100%" th:value="${book != null} ? ${book.publisher} : ''"></div>
+            <div class="form-row"><label>出版日期</label>
+                <input type="date" name="publishDate"
+                       th:value="${book != null and book.publishDate != null} ? ${book.publishDate} : ''"></div>
+            <div class="form-row"><label>分类</label><select name="categoryId">
+                <option value="">未分类</option>
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.categoryName}"
+                        th:selected="${book != null and book.category != null and book.category.id == c.id}"></option>
+            </select></div>
+            <div class="form-row"><label>简介</label>
+                <textarea name="description" rows="3" style="width:100%"
+                          th:text="${book != null} ? ${book.description} : ''"></textarea></div>
+            <button type="submit" class="btn">保存</button>
+            <a class="btn ghost" th:href="@{/catalog/books}">返回</a>
+        </form>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

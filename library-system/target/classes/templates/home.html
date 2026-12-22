@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>首页</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments :: header('home')}"></header>
+<div class="container">
+    <div th:replace="~{fragments :: flash}"></div>
+    <div class="card">
+        <h2>欢迎，<span th:text="${username}"></span> <span class="muted" th:text="'（' + ${roleLabel} + '）'"></span></h2>
+        <p class="muted">系统数据来源真实业务记录，可用于课程设计演示。</p>
+    </div>
+    <div class="card">
+        <h2>基础指标</h2>
+        <div class="grid">
+            <div class="stat"><div class="num" th:text="${bookCount}">0</div><div class="label">图书书目</div></div>
+            <div class="stat"><div class="num" th:text="${copyCount}">0</div><div class="label">馆藏副本</div></div>
+            <div class="stat"><div class="num" th:text="${availableCount}">0</div><div class="label">在馆可借</div></div>
+            <div class="stat"><div class="num" th:text="${borrowedCount}">0</div><div class="label">借出中</div></div>
+            <div class="stat"><div class="num" th:text="${readerCount}">0</div><div class="label">读者数量</div></div>
+            <div class="stat"><div class="num" th:text="${monthBorrows}">0</div><div class="label">本月借阅</div></div>
+            <div class="stat"><div class="num" th:text="${overdueCount}">0</div><div class="label">逾期记录</div></div>
+        </div>
+    </div>
+    <div class="card" sec:authorize="hasAnyRole('LIBRARIAN','ADMIN')">
+        <h3>借阅排行 Top 5</h3>
+        <table><thead><tr><th>书名</th><th>借阅次数</th></tr></thead>
+        <tbody><tr th:each="row : ${topBooks}">
+            <td th:text="${row[0]}"></td><td th:text="${row[1]}"></td></tr></tbody></table>
+    </div>
+</div>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
