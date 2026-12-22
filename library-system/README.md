@@ -12,8 +12,9 @@ Spring Data JPA、Spring Security、MySQL 8、Maven。
 2. 在 VS Code 打开本目录（`library-system`），并确认已配置可用的 JDK 25（项目通过
    Maven `release=25` 编译）。
 3. 在 `library-system` 目录下运行（不要在上级项目根目录运行，那里没有 pom.xml）：
-   - 推荐：双击 `run.bat`（自动构建并启动，规避中文路径下 `mvn spring-boot:run` 的 Maven 插件 fork 问题），或手动执行 `mvn clean package` 后 `java -jar target\library-system-1.0.0.jar`
-   - 若要用 `mvn spring-boot:run`，需先把项目放到无中文字符的路径下
+   - 方式一（推荐，最简单）：双击 `run.bat`，自动构建并启动
+   - 方式二（标准开发方式）：双击 `run-dev.bat`，内部通过英文路径 `C:\libsys` 链接进入后执行 `mvn spring-boot:run`，可正常热调试；手动等价做法是 `cd C:\libsys` 再执行 `mvn spring-boot:run`
+   - 说明：直接在中文路径下敲 `mvn spring-boot:run` 会报 `ClassNotFoundException`，这是 Maven 插件 fork JVM 时中文路径编码问题，与代码无关
 4. 浏览器访问 http://localhost:8081（8080 被本机 Steam 占用，已改用 8081）
 
 > 注意：`pom.xml` 的 Java 版本须与本机 JDK 一致（当前为 Java 21 target / JDK 23 运行）。
